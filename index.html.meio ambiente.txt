@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Hero - Coleta Seletiva</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#c8f5c8;
+    text-align:center;
+}
+
+h1{
+    background:#2e8b57;
+    color:white;
+    padding:15px;
+}
+
+#painel{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#objeto{
+    width:120px;
+    height:120px;
+    margin:30px auto;
+    background:white;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:65px;
+    box-shadow:0 0 10px gray;
+}
+
+#nome{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+#lixeiras{
+    display:grid;
+    grid-template-columns:repeat(2,220px);
+    gap:20px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.lixeira{
+    height:140px;
+    border-radius:15px;
+    color:white;
+    font-size:25px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.3s;
+}
+
+.lixeira:hover{
+    transform:scale(1.05);
+}
+
+.azul{background:#2196F3;}
+.vermelha{background:#f44336;}
+.verde{background:#4CAF50;}
+.amarela{background:#FFC107;color:black;}
+
+#mensagem{
+    font-size:26px;
+    margin:25px;
+    font-weight:bold;
+}
+
+button{
+    padding:12px 25px;
+    font-size:22px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌎 ECO HERO - COLETA SELETIVA ♻️</h1>
+
+<div id="painel">
+<div>Pontos: <span id="pontos">0</span></div>
+<div>Vidas: <span id="vidas">3</span></div>
+<div>Tempo: <span id="tempo">60</span>s</div>
+</div>
+
+<div id="objeto"></div>
+
+<div id="nome"></div>
+
+<div id="lixeiras">
+
+<div class="lixeira azul" onclick="responder('papel')">
+🟦 Papel
+</div>
+
+<div class="lixeira vermelha" onclick="responder('plastico')">
+🟥 Plástico
+</div>
+
+<div class="lixeira verde" onclick="responder('vidro')">
+🟩 Vidro
+</div>
+
+<div class="lixeira amarela" onclick="responder('metal')">
+🟨 Metal
+</div>
+
+</div>
+
+<div id="mensagem"></div>
+
+<button onclick="novoObjeto()">Novo Resíduo</button>
+
+<script>
+
+const objetos=[
+
+{nome:"Jornal",emoji:"📰",tipo:"papel"},
+{nome:"Livro",emoji:"📚",tipo:"papel"},
+{nome:"Caixa de Papelão",emoji:"📦",tipo:"papel"},
+{nome:"Folha",emoji:"📄",tipo:"papel"},
+
+{nome:"Garrafa PET",emoji:"🧴",tipo:"plastico"},
+{nome:"Sacola",emoji:"🛍️",tipo:"plastico"},
+{nome:"Copo Descartável",emoji:"🥤",tipo:"plastico"},
+{nome:"Pote",emoji:"🥫",tipo:"plastico"},
+
+{nome:"Garrafa de Vidro",emoji:"🍾",tipo:"vidro"},
+{nome:"Copo de Vidro",emoji:"🥛",tipo:"vidro"},
+{nome:"Pote de Vidro",emoji:"🫙",tipo:"vidro"},
+
+{nome:"Lata",emoji:"🥫",tipo:"metal"},
+{nome:"Panela",emoji:"🍳",tipo:"metal"},
+{nome:"Chave",emoji:"🗝️",tipo:"metal"},
+{nome:"Tesoura",emoji:"✂️",tipo:"metal"}
+
+];
+
+let atual;
+
+let pontos=0;
+let vidas=3;
+let tempo=60;
+
+function novoObjeto(){
+
+atual=objetos[Math.floor(Math.random()*objetos.length)];
+
+document.getElementById("objeto").innerHTML=atual.emoji;
+
+document.getElementById("nome").innerHTML=atual.nome;
+
+document.getElementById("mensagem").innerHTML="";
+
+}
+
+function responder(tipo){
+
+if(vidas<=0)return;
+
+if(tipo==atual.tipo){
+
+pontos+=10;
+
+document.getElementById("mensagem").innerHTML=
+"✅ Muito bem! Você reciclou corretamente!";
+
+}else{
+
+vidas--;
+
+pontos=Math.max(0,pontos-5);
+
+document.getElementById("mensagem").innerHTML=
+"❌ Lixeira incorreta!";
+
+}
+
+document.getElementById("pontos").innerHTML=pontos;
+
+document.getElementById("vidas").innerHTML=vidas;
+
+if(vidas==0){
+
+document.getElementById("mensagem").innerHTML=
+"💀 Fim de jogo!";
+
+return;
+
+}
+
+if(pontos>=100){
+
+document.getElementById("mensagem").innerHTML=
+"🏆 Parabéns! Você venceu o desafio ecológico!";
+
+return;
+
+}
+
+novoObjeto();
+
+}
+
+novoObjeto();
+
+setInterval(function(){
+
+tempo--;
+
+document.getElementById("tempo").innerHTML=tempo;
+
+if(tempo<=0){
+
+document.getElementById("mensagem").innerHTML=
+"⏰ Tempo esgotado!";
+
+vidas=0;
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
